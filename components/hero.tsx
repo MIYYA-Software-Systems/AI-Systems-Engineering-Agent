@@ -19,7 +19,7 @@ export function Hero() {
             width={site.portrait.width}
             height={site.portrait.height}
             priority
-            sizes="(max-width: 1023px) 100vw, 46vw"
+            sizes="(max-width: 1023px) 100vw, 62vw"
           />
         </figure>
         <div className="hero-actions">
