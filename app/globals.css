@@ -101,8 +101,16 @@ a { color: var(--text); }
 }
 
 .site-header .brand {
+  display: inline-block;
   font-size: clamp(1.7rem, 3.4vw, 2.35rem);
   line-height: 1.05;
+  transition: transform 180ms ease, text-shadow 180ms ease;
+}
+
+.site-header .brand:hover,
+.site-header .brand:focus-visible {
+  transform: translateY(-2px);
+  text-shadow: 0 10px 22px rgba(0, 200, 255, 0.32);
 }
 
 .nav-toggle {
@@ -114,6 +122,14 @@ a { color: var(--text); }
   color: var(--text);
   font: inherit;
   border-radius: 999px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 24px rgba(0, 200, 255, 0.2);
 }
 
 .site-nav {
@@ -131,14 +147,39 @@ a { color: var(--text); }
 .site-nav.open { display: flex; }
 
 .site-nav a {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   min-height: 44px;
   text-decoration: none;
   color: var(--muted);
+  transition: transform 180ms ease, color 180ms ease, text-shadow 180ms ease;
 }
 
-.site-nav a:hover { color: var(--text); }
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.45rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--text);
+  transform: translateY(-2px);
+  text-shadow: 0 8px 16px rgba(0, 200, 255, 0.4);
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
 
 .hero { position: relative; padding: 3.5rem 0 4.5rem; overflow: clip; }
 
