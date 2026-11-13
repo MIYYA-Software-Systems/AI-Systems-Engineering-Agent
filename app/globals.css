@@ -193,6 +193,9 @@ a { color: var(--text); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -202,6 +205,31 @@ a { color: var(--text); }
   text-decoration: none;
   font: inherit;
   cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  animation: button-sheen 700ms ease;
 }
 
 .button-primary {
@@ -216,7 +244,40 @@ a { color: var(--text); }
   border: 1px solid var(--line);
 }
 
-.button:disabled { opacity: 0.6; cursor: wait; }
+.button-primary:hover,
+.button-primary:focus-visible {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0, 200, 255, 0.55),
+    0 12px 28px rgba(0, 200, 255, 0.28);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  background: rgba(0, 200, 255, 0.12);
+  box-shadow: 0 10px 26px rgba(0, 200, 255, 0.22);
+}
+
+.button:active { transform: translateY(0); }
+
+.button:disabled,
+.button:disabled:hover,
+.button:disabled:focus-visible {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
+.button:disabled::after { display: none; }
+
+@keyframes button-sheen {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(130%); }
+}
 
 .section { padding: 5rem 0; scroll-margin-top: 7.25rem; }
 
@@ -251,6 +312,21 @@ a { color: var(--text); }
   padding: 0.75rem 0.9rem;
   font: inherit;
   cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.process-tab:hover,
+.arch-node:hover,
+.process-tab:focus-visible,
+.arch-node:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  background: #162033;
+  box-shadow: 0 10px 24px rgba(0, 200, 255, 0.16);
 }
 
 .process-tab { display: flex; gap: 0.75rem; align-items: center; }
