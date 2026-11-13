@@ -7,7 +7,7 @@ export const site = {
     "Melvin Reeves designs and builds intelligent systems that turn complex ideas into powerful technology.",
   jobTitle: "AI Innovator, Systems Design Engineer, Technology Architect",
   portrait: {
-    src: "/portrait.webp",
+    src: "/portrait-2.webp",
     width: 1672,
     height: 941,
     alt: "Melvin Reeves seated at a desk in a technology office, with code on the monitors behind him.",
