@@ -10,7 +10,7 @@ export const site = {
     src: "/portrait.webp",
     width: 1672,
     height: 941,
-    alt: "Melvin Reeves seated at a desk in a technology office, with code and an architecture diagram on the monitors behind him.",
+    alt: "Melvin Reeves seated at a desk in a technology office, with code on the monitors behind him.",
   },
   hero: {
     eyebrow: "AI Innovator · Systems Design Engineer · Technology Architect",
